@@ -23,9 +23,9 @@ const config = {
   httpEndpoint: "http://127.0.0.1:8888",
   chainId: 'cf057bbfb72640471fd910bcb67639c22df9f92470936cddc1ade0e2f2e7dc4f',
   brokerUrl: 'http://127.0.0.1:4401',
-  privateKey: '5JqvAdD1vQG3MRAsC9RVzdPJxnUCBNVfvRhL7ZmQ7rCqUoMGrnw', # only for development
-  publicKey: 'EOS87xyhE6czLCpuF8PaEGc3UiXHHyCMQB2zHygpEsXyDJHadHWFK', # only for development
-  eos: eos_client_instance, # for production use
+  privateKey: '5JqvAdD1vQG3MRAsC9RVzdPJxnUCBNVfvRhL7ZmQ7rCqUoMGrnw', // only for development
+  publicKey: 'EOS87xyhE6czLCpuF8PaEGc3UiXHHyCMQB2zHygpEsXyDJHadHWFK', // only for development
+  eos: eos_client_instance, // for production use
 }
 const priveos = new Priveos(config)
 ```
