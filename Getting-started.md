@@ -88,5 +88,28 @@ ACTION example::accessgrant(const name user, const name contract, const std::str
 ```
 Inside the accessgrant action, you can implement any logic and checks you want to determine if a user should get access to a file. It's freely programmable. If you want to deny access, just raise an assertion using eosio::check.
 
+In order to receive this notification, you need to implement a custom dispatch action. The following example was taken from our [decentralised private twitter example app](https://github.com/rawrat/squeakr):
+```
+extern "C" {
+  [[noreturn]] void apply(uint64_t receiver, uint64_t code, uint64_t action) {
+    if (action == "accessgrant"_n.value && code == "priveosrules"_n.value) {
+      execute_action(eosio::name(receiver), eosio::name(code), &squeakr::accessgrant);
+    }
 
+    if (code == receiver) {
+      switch (action) { 
+        EOSIO_DISPATCH_HELPER(squeakr, 
+          (followreq)
+          (post) 
+          (accept)
+          (admclear)
+        ) 
+      }    
+    }
+
+    eosio_exit(0);
+  }
+}
+```
+For more information on writing custom dispatchers, please refer to the [eosio documentation](https://developers.eos.io/eosio-home/docs/writing-a-custom-dispatcher).
 
