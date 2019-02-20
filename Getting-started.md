@@ -32,13 +32,20 @@ const priveos = new Priveos(config)
 
 The parameter `dappContract` should be the EOS account where your application smart contract is deployed. `priveosContract` should always be `"priveosrules"` if you're using a public network like Jungle or the EOS mainnet. `httpEndpoint` is the EOSIO API endpoint that you want to use. If you're using a local testnet for development, it's normally `"http://127.0.0.1:8888"`. If you're using the EOS mainnet, you can use any public API endpoint that you would like. Under `chainId`, please specify the chain ID of the chain you're connecting to. If using a local testnet, you can get it by `cleos get info`. If you're using the EOS mainnet, it's always `"aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906"`. The `brokerURL` is the public privEOS endpoint that you're going to use to connect to the privEOS network. You can check the [privEOS Monitor](https://monitor.priveos.io/) to see a list of available endpoints. The `eos_client_instance` should be the EOS client instance returned by `scatter.eos(network, Eos)`. Please refer to the [scatter documentation](https://get-scatter.com/docs/getting-started) on how to integrate Scatter into your app.
 
-Our instance of privEOS should now be configured and we are ready to use it now. You can generate an encryption key like this:
+## Submitting a file to privEOS
+
+Our instance of privEOS should now be configured and we are ready to use it now. You can generate an encryption key and encrypt a message like this:
 ```
+const { TextEncoder, TextDecoder } = require('util') // Node.js only
+const { TextEncoder, TextDecoder } = require('text-encoding') // React Native or older Browsers only
+
 const message = "Secret message"
 const keyUint8Array = Priveos.encryption.generateKey()
 const messageUint8Array = (new TextEncoder()).encode(message)
 const encryptedUint8Array = Priveos.encryption.encrypt(messageUint8Array, keyUint8Array)
 ```
+`Priveos.encryption.encrypt` generates a unique nonce for every message and encrypts and authenticates the message. Internally it uses the tweetnacl javascript library. This is just a suggestion to make it easy for developers of course. You are welcome to use your favourite encryption library and algorithm.
+
 The variable encryptedUint8Array now contains the encrypted bytes of your message. You can now save the encrypted message wherever you want (for example on IPFS or AWS). Once we have safely tucked away the encrypted data, we can submit the key to privEOS like this:
 ```
 const user = "eos_account_name_of_user_who_owns_the_data"
@@ -47,19 +54,7 @@ priveos.store(user, identifier, key).then((tx) => {
   console.log("Success!")
 })
 ```
+Now, depending on the use-case and the design of your application, you can now either delete the key from the device of the user, or keep it. If the user should be able to access the file later on, you can retain the key on the user's device. Alternatively, the user can, if your smart contract allows it, request access to the file at a later time, and retrieve the key again from privEOS.
 
-## A note on String Encodings
-Please note that `TextEncoder` is not available by default on Node.js or React Native. 
-
-On Node.js, you can use:
-```
-const { TextEncoder, TextDecoder } = require('util')
-```
-And on React Native or if you would like to support older browsers:
-```
-const { TextEncoder, TextDecoder } = require('text-encoding')
-```
-
-
-
+## Retrieving a file from privEOS
 
