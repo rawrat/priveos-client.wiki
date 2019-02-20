@@ -71,4 +71,22 @@ priveos.accessgrant(user, identifier).then((txid) => {
   })
 })
 ```
+## Adopting the privEOS Smart Contract Protocol
+We have now learned how to use submit files and request access to files from the client. Since we have not yet implemented a smart contract, anyone can will get access to all files if they request it. Let's change that and implement some access rules.
+
+In order to implement the privEOS Smart Contract Protocol, the only thing you need to do is to add and implement the accessgrant notification action to your contract. It will be called every time a user calls `priveos.accessgrant`. The following example is taken from our [data marketplace demo application](https://github.com/rawrat/privEOS_Demo_App):
+```
+ACTION example::accessgrant(const name user, const name contract, const std::string uuid, const public_key public_key, const symbol token, const bool contractpays) {
+  require_auth(user);
+  
+  const auto& file = get_file_byuuid(uuid);
+  if(user != file.owner) {
+    perms_table perms(_self, user.value);
+    perms.get(file.id, "Access denied");    
+  }
+}
+```
+Inside the accessgrant action, you can implement any logic and checks you want to determine if a user should get access to a file. It's freely programmable. If you want to deny access, just raise an assertion using eosio::check.
+
+
 
