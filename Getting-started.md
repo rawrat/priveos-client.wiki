@@ -44,9 +44,9 @@ const keyUint8Array = Priveos.encryption.generateKey()
 const messageUint8Array = (new TextEncoder()).encode(message)
 const encryptedUint8Array = Priveos.encryption.encrypt(messageUint8Array, keyUint8Array)
 ```
-`Priveos.encryption.encrypt` generates a unique nonce for every message and encrypts and authenticates the message. Internally it uses the tweetnacl javascript library. This is just a suggestion to make it easy for developers of course. You are welcome to use your favourite encryption library and algorithm.
+`Priveos.encryption.encrypt` generates a unique nonce for every message and encrypts and authenticates the message using [tweetnacl-js](https://github.com/dchest/tweetnacl-js). This is just a suggestion to make it easy for developers of course. You are welcome to use your favourite encryption library and algorithm.
 
-The variable encryptedUint8Array now contains the encrypted bytes of your message. You can now save the encrypted message wherever you want (for example on IPFS or AWS). Once we have safely tucked away the encrypted data, we can submit the key to privEOS like this:
+The variable `encryptedUint8Array` now contains the encrypted bytes of your message. You can now save the encrypted message wherever you want (for example on IPFS or AWS). If you want to store it on the blockchain, a good way to encode the data to a string would be base64 or base58. Once we have safely tucked away the encrypted data, we can submit the key to privEOS like this:
 ```
 const user = "eos_account_name_of_user_who_owns_the_data"
 const identifier = "file_identifier_unique_to_your_app"
@@ -57,4 +57,18 @@ priveos.store(user, identifier, key).then((tx) => {
 Now, depending on the use-case and the design of your application, you can now either delete the key from the device of the user, or keep it. If the user should be able to access the file later on, you can retain the key on the user's device. Alternatively, the user can, if your smart contract allows it, request access to the file at a later time, and retrieve the key again from privEOS.
 
 ## Retrieving a file from privEOS
+
+```
+priveos.accessgrant(user, identifier).then((txid) => {
+  console.log("We have sucessfully been granted access")
+  priveos.read(user, identifier, txid).then((keyUint8Array) => {
+    console.log("Awesome, we have received the decryption key")
+    // retrieve the encrypted file and decrypt it
+    const encryptedMessageUint8Array = get_from_ipfs(identifier)
+    const decryptedMessageUint8Array = Priveos.encryption.decrypt(encryptedMessageUint8Array, keyUint8Array)
+    const messageText = (new TextDecoder()).decode(decryptedMessageUint8Array)
+    console.log(`The recovered secret message is ${messageText}`)
+  })
+})
+```
 
