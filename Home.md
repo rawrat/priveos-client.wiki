@@ -1,7 +1,7 @@
 # PrivEOS Developer Portal
 
 ## General information
-See this introduction for a general overview of Priveos: [What is privEOS and what can I do with it](What-is-privEOS-and-what-can-I-do-with-it%3F).
+See this introduction for a general overview of Priveos: [What is privEOS and what can I do with it](What-is-privEOS-and-what-can-I-do-with-it%3F)
 
 ## Getting Started Guide
 To get started with the client sdk, see the instructions on this page: [Getting Started](./Getting-started)
