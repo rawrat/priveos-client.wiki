@@ -10,7 +10,7 @@ yarn add priveos
 If you want to use it in the browser, you can include from jsdelivr CDN like this:
 
 ```
-<script src="https://cdn.jsdelivr.net/npm/priveos@0.1.9/dist/browser/priveos.js" integrity="sha256-vkIizQrA9btESuUm1Lmatp4FaSZHCL6uz9OMRfX5eE0=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/priveos@latest/dist/browser/priveos.js" crossorigin="anonymous"></script>
 ```
 
 # Using privEOS
